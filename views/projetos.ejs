@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Projetos</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/projeto.css">
+    <style>
+        .projeto-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+        }
+        .prioridade-alta { border-left: 4px solid #e74c3c; }
+        .prioridade-media { border-left: 4px solid #f39c12; }
+        .prioridade-baixa { border-left: 4px solid #27ae60; }
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-pendente { background: #e74c3c; color: white; }
+        .status-em_andamento { background: #f39c12; color: white; }
+        .status-concluido { background: #27ae60; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gerenciador de Projetos</h1>
+        <p><strong>Gerencie seus projetos de forma eficiente</strong></p>
+
+        <!-- Formulário para Adicionar Projeto -->
+        <section>
+            <h2>Adicionar Novo Projeto</h2>
+            <form id="form-projeto">
+                <div class="form-group">
+                    <label><strong>Título</strong></label>
+                    <input type="text" id="titulo" placeholder="Digite o título do projeto..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label><strong>Descrição</strong></label>
+                    <textarea id="descricao" placeholder="Descrição do projeto..." rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label><strong>Tipo de Projeto</strong></label>
+                    <select id="tipo">
+                        <option value="Pessoal">Pessoal</option>
+                        <option value="Profissional">Profissional</option>
+                        <option value="Acadêmico">Acadêmico</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label><strong>Prioridade</strong></label>
+                    <select id="prioridade">
+                        <option value="alta">Alta</option>
+                        <option value="media" selected>Média</option>
+                        <option value="baixa">Baixa</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Adicionar Projeto</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- Estatísticas -->
+        <section>
+            <h2>Estatísticas</h2>
+            <div class="stats-container">
+                <div class="stat">
+                    <h3 id="total-projetos">0</h3>
+                    <p>Total</p>
+                </div>
+                <div class="stat">
+                    <h3 id="projetos-concluidos">0</h3>
+                    <p>Concluídos</p>
+                </div>
+                <div class="stat">
+                    <h3 id="projetos-pendentes">0</h3>
+                    <p>Pendentes</p>
+                </div>
+                <div class="stat">
+                    <h3 id="projetos-andamento">0</h3>
+                    <p>Em Andamento</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Filtros -->
+        <section>
+            <h2>Filtros</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="todas">Todas</button>
+                <button class="filter-btn" data-filter="pendente">Pendentes</button>
+                <button class="filter-btn" data-filter="em_andamento">Em Andamento</button>
+                <button class="filter-btn" data-filter="concluido">Concluídas</button>
+                <button class="filter-btn" data-filter="alta">Prioridade Alta</button>
+                <button class="filter-btn" data-filter="media">Prioridade Média</button>
+                <button class="filter-btn" data-filter="baixa">Prioridade Baixa</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Lista de Projetos -->
+        <section>
+            <h2>Seus Projetos</h2>
+            <div id="lista-projetos">
+                <!-- Projetos serão carregados aqui via JavaScript -->
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Ações -->
+        <section>
+            <h2>Ações</h2>
+            <div class="actions">
+                <button onclick="carregarProjetos()" class="btn-secondary">Atualizar Lista</button>
+                <button onclick="limparConcluidos()" class="btn-secondary">Limpar Concluídos</button>
+                <button onclick="window.location.href='/'" class="btn-secondary">Página Inicial</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="/js/projetos-functions.js"></script>
+</body>
+</html>
